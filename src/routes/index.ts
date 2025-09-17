@@ -1,0 +1,19 @@
+import { Router } from 'express';
+import healthRoutes from './health';
+
+const router = Router();
+
+// Mount route modules
+router.use('/health', healthRoutes);
+
+// API info endpoint
+router.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'IOT (Independent Operator Toolkit) API',
+    version: process.env.API_VERSION || 'v1',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+export default router;
