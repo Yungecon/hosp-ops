@@ -10,7 +10,16 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint src/**/*.ts",
-    "lint:fix": "eslint src/**/*.ts --fix"
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "ts-node prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force",
+    "db:studio": "prisma studio",
+    "dev:full": "./scripts/dev.sh",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:start": "cd frontend && npm start"
   },
   "keywords": [
     "restaurant",
@@ -50,6 +59,7 @@
     "@typescript-eslint/parser": "^6.21.0",
     "eslint": "^8.54.0",
     "jest": "^29.7.0",
+    "jest-mock-extended": "^4.0.0",
     "prisma": "^6.16.2",
     "supertest": "^6.3.3",
     "ts-jest": "^29.1.1",

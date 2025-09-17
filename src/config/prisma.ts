@@ -5,59 +5,9 @@ import { logger } from '../utils/logger';
 class ExtendedPrismaClient extends PrismaClient {
   constructor() {
     super({
-      log: [
-        {
-          emit: 'event',
-          level: 'query',
-        },
-        {
-          emit: 'event',
-          level: 'error',
-        },
-        {
-          emit: 'event',
-          level: 'info',
-        },
-        {
-          emit: 'event',
-          level: 'warn',
-        },
-      ],
-    });
-
-    // Log database queries in development
-    if (process.env.NODE_ENV === 'development') {
-      this.$on('query', (e) => {
-        logger.debug('Database Query', {
-          query: e.query,
-          params: e.params,
-          duration: `${e.duration}ms`,
-        });
-      });
-    }
-
-    // Log database errors
-    this.$on('error', (e) => {
-      logger.error('Database Error', {
-        message: e.message,
-        target: e.target,
-      });
-    });
-
-    // Log database info
-    this.$on('info', (e) => {
-      logger.info('Database Info', {
-        message: e.message,
-        target: e.target,
-      });
-    });
-
-    // Log database warnings
-    this.$on('warn', (e) => {
-      logger.warn('Database Warning', {
-        message: e.message,
-        target: e.target,
-      });
+      log: process.env.NODE_ENV === 'development' 
+        ? ['query', 'info', 'warn', 'error']
+        : ['error'],
     });
   }
 

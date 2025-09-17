@@ -31,8 +31,10 @@ export const restaurantSchema = Joi.object({
   longitude: Joi.number().min(-180).max(180).precision(8),
 });
 
-export const createRestaurantSchema = restaurantSchema.omit('id');
-export const updateRestaurantSchema = restaurantSchema.omit('id').fork(
+export const createRestaurantSchema = restaurantSchema.fork(['id'], (schema) => schema.forbidden());
+export const updateRestaurantSchema = restaurantSchema.fork(
+  ['id'], (schema) => schema.forbidden()
+).fork(
   ['name', 'address', 'city', 'state', 'zipCode'],
   (schema) => schema.optional()
 );
@@ -48,13 +50,13 @@ export const userSchema = Joi.object({
   lastName: Joi.string().required().min(1).max(100).trim(),
 });
 
-export const createUserSchema = userSchema.omit('id', 'passwordHash').keys({
+export const createUserSchema = userSchema.fork(['id', 'passwordHash', 'restaurantId'], (schema) => schema.forbidden()).keys({
   password: Joi.string().min(8).max(128).required()
     .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/)
     .message('Password must contain at least one lowercase letter, one uppercase letter, and one number'),
 });
 
-export const updateUserSchema = userSchema.omit('id', 'passwordHash', 'restaurantId').fork(
+export const updateUserSchema = userSchema.fork(['id', 'passwordHash', 'restaurantId'], (schema) => schema.forbidden()).fork(
   ['email', 'firstName', 'lastName'],
   (schema) => schema.optional()
 ).keys({
@@ -101,8 +103,8 @@ export const brandProfileSchema = Joi.object({
   return value;
 });
 
-export const createBrandProfileSchema = brandProfileSchema.omit('id');
-export const updateBrandProfileSchema = brandProfileSchema.omit('id', 'restaurantId').fork(
+export const createBrandProfileSchema = brandProfileSchema.fork(['id'], (schema) => schema.forbidden());
+export const updateBrandProfileSchema = brandProfileSchema.fork(['id', 'restaurantId'], (schema) => schema.forbidden()).fork(
   ['cuisineTypes'],
   (schema) => schema.optional()
 );
@@ -118,8 +120,8 @@ export const posIntegrationSchema = Joi.object({
   status: Joi.string().valid(...Object.values(POSStatus)).default(POSStatus.INACTIVE),
 });
 
-export const createPOSIntegrationSchema = posIntegrationSchema.omit('id', 'lastSync');
-export const updatePOSIntegrationSchema = posIntegrationSchema.omit('id', 'restaurantId').fork(
+export const createPOSIntegrationSchema = posIntegrationSchema.fork(['id', 'lastSync'], (schema) => schema.forbidden());
+export const updatePOSIntegrationSchema = posIntegrationSchema.fork(['id', 'restaurantId'], (schema) => schema.forbidden()).fork(
   ['provider'],
   (schema) => schema.optional()
 );
@@ -134,8 +136,8 @@ export const vendorConnectionSchema = Joi.object({
   status: Joi.string().valid(...Object.values(VendorConnectionStatus)).default(VendorConnectionStatus.INACTIVE),
 });
 
-export const createVendorConnectionSchema = vendorConnectionSchema.omit('id');
-export const updateVendorConnectionSchema = vendorConnectionSchema.omit('id', 'restaurantId').fork(
+export const createVendorConnectionSchema = vendorConnectionSchema.fork(['id'], (schema) => schema.forbidden());
+export const updateVendorConnectionSchema = vendorConnectionSchema.fork(['id', 'restaurantId'], (schema) => schema.forbidden()).fork(
   ['vendorName', 'connectionType'],
   (schema) => schema.optional()
 );
@@ -161,7 +163,7 @@ export const posDataSchema = Joi.object({
   paymentMethod: Joi.string().required().max(50),
 });
 
-export const createPOSDataSchema = posDataSchema.omit('id');
+export const createPOSDataSchema = posDataSchema.fork(['id'], (schema) => schema.forbidden());
 
 // Daily Forecast validation
 const menuItemSchema = Joi.object({
@@ -211,8 +213,8 @@ export const dailyForecastSchema = Joi.object({
   eventImpact: Joi.array().items(eventImpactSchema),
 });
 
-export const createDailyForecastSchema = dailyForecastSchema.omit('id');
-export const updateDailyForecastSchema = dailyForecastSchema.omit('id', 'restaurantId', 'date').fork(
+export const createDailyForecastSchema = dailyForecastSchema.fork(['id'], (schema) => schema.forbidden());
+export const updateDailyForecastSchema = dailyForecastSchema.fork(['id', 'restaurantId', 'date'], (schema) => schema.forbidden()).fork(
   ['predictedCovers', 'confidenceLevel', 'topMovers', 'wasteAlerts'],
   (schema) => schema.optional()
 );
@@ -250,8 +252,8 @@ export const vendorOfferSchema = Joi.object({
   parsedFrom: emailContentSchema,
 });
 
-export const createVendorOfferSchema = vendorOfferSchema.omit('id');
-export const updateVendorOfferSchema = vendorOfferSchema.omit('id', 'restaurantId').fork(
+export const createVendorOfferSchema = vendorOfferSchema.fork(['id'], (schema) => schema.forbidden());
+export const updateVendorOfferSchema = vendorOfferSchema.fork(['id', 'restaurantId'], (schema) => schema.forbidden()).fork(
   ['vendorId', 'vendorName', 'items', 'specialType'],
   (schema) => schema.optional()
 );
@@ -276,8 +278,8 @@ export const recipeSchema = Joi.object({
   category: Joi.string().required().max(100),
 });
 
-export const createRecipeSchema = recipeSchema.omit('id');
-export const updateRecipeSchema = recipeSchema.omit('id', 'restaurantId').fork(
+export const createRecipeSchema = recipeSchema.fork(['id'], (schema) => schema.forbidden());
+export const updateRecipeSchema = recipeSchema.fork(['id', 'restaurantId'], (schema) => schema.forbidden()).fork(
   ['name', 'ingredients', 'costPerServing', 'category'],
   (schema) => schema.optional()
 );

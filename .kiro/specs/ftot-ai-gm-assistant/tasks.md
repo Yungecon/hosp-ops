@@ -7,7 +7,7 @@
   - Implement basic API server with Express.js and middleware setup
   - _Requirements: 9.1, 9.2_
 
-- [-] 2. Implement core data models and database schema
+- [x] 2. Implement core data models and database schema
   - Create database migration system using a tool like Knex.js or Prisma
   - Define Restaurant, BrandProfile, and User entity schemas
   - Implement POSData, DailyForecast, and VendorOffer data models
@@ -15,13 +15,20 @@
   - Write unit tests for data model validation and constraints
   - _Requirements: 8.1, 8.2, 2.1_
 
-- [ ] 3. Build authentication and restaurant onboarding system
+- [x] 3. Build authentication and restaurant onboarding system
   - Implement JWT-based authentication with refresh tokens
   - Create restaurant registration API endpoints
   - Build brand profile setup workflow with cuisine, dietary rules, and pricing
   - Implement user session management and security middleware
   - Write integration tests for authentication flow
   - _Requirements: 8.1, 8.2, 8.3, 8.4_
+
+- [x] 3.1 UI Milestone 1: Authentication UI
+  - Create login/register forms with validation
+  - Build basic dashboard shell and navigation
+  - Implement restaurant onboarding flow UI
+  - Add responsive design for mobile/desktop
+  - _UI Review Point: Authentication & Onboarding Flow_
 
 - [ ] 4. Create POS data integration service
   - Design POS connector interface with support for common formats (Square, Toast, etc.)
@@ -38,6 +45,13 @@
   - Create waste risk detection logic based on inventory turnover patterns
   - Write unit tests for forecasting algorithms with known datasets
   - _Requirements: 1.1, 1.2, 1.3_
+
+- [ ] 5.1 UI Milestone 2: Core Dashboard
+  - Build main dashboard with forecast display and charts
+  - Create POS data visualization components
+  - Implement basic navigation structure and menu
+  - Add real-time data updates and loading states
+  - _UI Review Point: Core Dashboard & Data Visualization_
 
 - [ ] 6. Build vendor email parsing system
   - Implement email integration service to connect with IMAP/POP3 accounts
@@ -62,6 +76,13 @@
   - Implement event-based demand adjustment algorithms
   - Write unit tests for location intelligence with mock API responses
   - _Requirements: 6.1, 6.2, 6.3, 6.4_
+
+- [ ] 8.1 UI Milestone 3: Full Feature UI
+  - Create vendor offers display and management interface
+  - Build brand profile management pages with form validation
+  - Implement location intelligence widgets (weather, events)
+  - Add advanced dashboard features and customization options
+  - _UI Review Point: Complete Feature Set & User Experience_
 
 - [ ] 9. Build daily briefing generation system
   - Create briefing compiler service that aggregates all recommendation sources

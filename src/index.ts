@@ -1,8 +1,8 @@
 import { Server } from 'http';
 import app from './app';
 import { logger } from './utils/logger';
-import { testConnection, closePool } from './config/database';
-import { connectRedis, disconnectRedis } from './config/redis';
+// import { testConnection, closePool } from './config/database';
+// import { connectRedis, disconnectRedis } from './config/redis';
 
 const PORT = process.env.PORT || 3000;
 let server: Server;
@@ -17,10 +17,10 @@ const gracefulShutdown = async (signal: string) => {
       logger.info('HTTP server closed');
       
       // Close database connections
-      await closePool();
+      // await closePool();
       
       // Close Redis connection
-      await disconnectRedis();
+      // await disconnectRedis();
       
       logger.info('Graceful shutdown completed');
       process.exit(0);
@@ -37,18 +37,8 @@ const gracefulShutdown = async (signal: string) => {
 // Start server
 const startServer = async () => {
   try {
-    // Test database connection
-    const dbConnected = await testConnection();
-    if (!dbConnected) {
-      logger.error('Failed to connect to database. Exiting...');
-      process.exit(1);
-    }
-    
-    // Connect to Redis
-    const redisConnected = await connectRedis();
-    if (!redisConnected) {
-      logger.warn('Failed to connect to Redis. Continuing without cache...');
-    }
+    // Using Prisma with SQLite - no separate connection needed
+    logger.info('Using Prisma with SQLite database');
     
     // Start HTTP server
     server = app.listen(PORT, () => {

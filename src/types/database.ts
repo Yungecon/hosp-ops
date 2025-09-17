@@ -1,5 +1,5 @@
 // Database types and interfaces for IOT platform
-import { Prisma } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 
 // Re-export Prisma enums for convenience
 export {
@@ -98,7 +98,7 @@ export interface WasteAlert {
   quantity: number;
   unit: string;
   expirationDate: Date;
-  severity: AlertSeverity;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
   recommendation: string;
 }
 
@@ -161,4 +161,4 @@ export interface ValidationSchemas {
 
 // Database connection and transaction types
 export type DatabaseTransaction = Prisma.TransactionClient;
-export type DatabaseClient = Prisma.PrismaClient;
+export type DatabaseClient = PrismaClient;
