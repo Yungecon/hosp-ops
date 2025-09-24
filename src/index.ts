@@ -1,6 +1,7 @@
 import { Server } from 'http';
 import app from './app';
 import { logger } from './utils/logger';
+import { startupService } from './services/startup';
 // import { testConnection, closePool } from './config/database';
 // import { connectRedis, disconnectRedis } from './config/redis';
 
@@ -37,6 +38,9 @@ const gracefulShutdown = async (signal: string) => {
 // Start server
 const startServer = async () => {
   try {
+    // Initialize application services
+    await startupService.initialize();
+    
     // Using Prisma with SQLite - no separate connection needed
     logger.info('Using Prisma with SQLite database');
     

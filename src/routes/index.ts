@@ -2,6 +2,9 @@ import { Router } from 'express';
 import healthRoutes from './health';
 import authRoutes from './auth';
 import restaurantRoutes from './restaurants';
+import posRoutes from './pos';
+import jobRoutes from './jobs';
+import forecastRoutes from './forecasts';
 
 const router = Router();
 
@@ -9,6 +12,9 @@ const router = Router();
 router.use('/health', healthRoutes);
 router.use('/auth', authRoutes);
 router.use('/restaurants', restaurantRoutes);
+router.use('/pos', posRoutes);
+router.use('/jobs', jobRoutes);
+router.use('/forecasts', forecastRoutes);
 
 // API info endpoint
 router.get('/', (req, res) => {

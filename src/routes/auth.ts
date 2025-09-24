@@ -161,7 +161,7 @@ router.post('/register', async (req: Request, res: Response): Promise<void> => {
     const passwordHash = await bcrypt.hash(user.password, saltRounds);
 
     // Create restaurant, user, and brand profile in a transaction
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       // Create restaurant
       const newRestaurant = await tx.restaurant.create({
         data: {

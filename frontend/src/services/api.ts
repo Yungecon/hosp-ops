@@ -144,4 +144,104 @@ export const restaurantAPI = {
   },
 };
 
+export const forecastAPI = {
+  generateForecast: async (date: string) => {
+    const response = await api.post('/forecasts/generate', { date });
+    return response.data;
+  },
+  
+  getForecast: async (date: string) => {
+    const response = await api.get(`/forecasts/${date}`);
+    return response.data;
+  },
+  
+  getForecasts: async (startDate?: string, endDate?: string) => {
+    const params = new URLSearchParams();
+    if (startDate) params.append('startDate', startDate);
+    if (endDate) params.append('endDate', endDate);
+    
+    const response = await api.get(`/forecasts?${params.toString()}`);
+    return response.data;
+  },
+  
+  getForecastAccuracy: async (days?: number) => {
+    const params = days ? `?days=${days}` : '';
+    const response = await api.get(`/forecasts/analytics/accuracy${params}`);
+    return response.data;
+  },
+};
+
+export const posAPI = {
+  uploadData: async (file: File, provider: string) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('provider', provider);
+    
+    const response = await api.post('/pos/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
+  
+  getStats: async () => {
+    const response = await api.get('/pos/stats');
+    return response.data;
+  },
+  
+  getData: async (startDate?: string, endDate?: string, limit?: number) => {
+    const params = new URLSearchParams();
+    if (startDate) params.append('startDate', startDate);
+    if (endDate) params.append('endDate', endDate);
+    if (limit) params.append('limit', limit.toString());
+    
+    const response = await api.get(`/pos/data?${params.toString()}`);
+    return response.data;
+  },
+  
+  validateData: async (file: File, provider: string) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('provider', provider);
+    
+    const response = await api.post('/pos/validate', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
+  
+  getProviders: async () => {
+    const response = await api.get('/pos/providers');
+    return response.data;
+  },
+};
+
+export const vendorAPI = {
+  getOffers: async () => {
+    // This would be implemented when we have vendor offer endpoints
+    const response = await api.get('/vendor/offers');
+    return response.data;
+  },
+  
+  parseEmail: async (emailContent: any) => {
+    const response = await api.post('/vendor/parse-email', emailContent);
+    return response.data;
+  },
+};
+
+export const jobAPI = {
+  getStatus: async () => {
+    const response = await api.get('/jobs/status');
+    return response.data;
+  },
+  
+  cleanup: async () => {
+    const response = await api.post('/jobs/cleanup');
+    return response.data;
+  },
+};
+
 export default api;

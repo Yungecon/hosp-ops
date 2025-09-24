@@ -1,5 +1,4 @@
 import Joi from 'joi';
-import { UserRole, POSStatus, VendorConnectionType, VendorConnectionStatus, SpecialType } from '../types/database';
 
 // Common validation patterns
 const uuidSchema = Joi.string().uuid({ version: 'uuidv4' });
@@ -45,7 +44,7 @@ export const userSchema = Joi.object({
   email: emailSchema.required(),
   passwordHash: Joi.string().required(),
   restaurantId: uuidSchema.required(),
-  role: Joi.string().valid(...Object.values(UserRole)).default(UserRole.STAFF),
+  role: Joi.string().valid('OWNER', 'MANAGER', 'STAFF').default('STAFF'),
   firstName: Joi.string().required().min(1).max(100).trim(),
   lastName: Joi.string().required().min(1).max(100).trim(),
 });
@@ -117,7 +116,7 @@ export const posIntegrationSchema = Joi.object({
   apiKey: Joi.string().max(500),
   webhookUrl: Joi.string().uri().max(500),
   lastSync: Joi.date(),
-  status: Joi.string().valid(...Object.values(POSStatus)).default(POSStatus.INACTIVE),
+  status: Joi.string().valid('ACTIVE', 'INACTIVE', 'ERROR').default('INACTIVE'),
 });
 
 export const createPOSIntegrationSchema = posIntegrationSchema.fork(['id', 'lastSync'], (schema) => schema.forbidden());
@@ -131,9 +130,9 @@ export const vendorConnectionSchema = Joi.object({
   id: uuidSchema,
   restaurantId: uuidSchema.required(),
   vendorName: nameSchema.required(),
-  connectionType: Joi.string().valid(...Object.values(VendorConnectionType)).required(),
+  connectionType: Joi.string().valid('EMAIL', 'API', 'MANUAL').required(),
   credentials: Joi.object().unknown(true),
-  status: Joi.string().valid(...Object.values(VendorConnectionStatus)).default(VendorConnectionStatus.INACTIVE),
+  status: Joi.string().valid('ACTIVE', 'INACTIVE').default('INACTIVE'),
 });
 
 export const createVendorConnectionSchema = vendorConnectionSchema.fork(['id'], (schema) => schema.forbidden());
@@ -246,7 +245,7 @@ export const vendorOfferSchema = Joi.object({
   vendorId: Joi.string().required().max(255),
   vendorName: nameSchema.required(),
   items: Joi.array().items(vendorItemSchema).min(1).required(),
-  specialType: Joi.string().valid(...Object.values(SpecialType)).required(),
+  specialType: Joi.string().valid('DISCOUNT', 'SPECIAL', 'PRICE_CHANGE').required(),
   validUntil: Joi.date(),
   terms: Joi.string().max(1000),
   parsedFrom: emailContentSchema,

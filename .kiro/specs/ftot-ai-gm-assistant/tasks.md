@@ -30,7 +30,7 @@
   - Add responsive design for mobile/desktop
   - _UI Review Point: Authentication & Onboarding Flow_
 
-- [ ] 4. Create POS data integration service
+- [x] 4. Create POS data integration service
   - Design POS connector interface with support for common formats (Square, Toast, etc.)
   - Implement data ingestion API endpoints for POS sales data
   - Build data validation and normalization logic for different POS formats
@@ -38,7 +38,7 @@
   - Write unit tests for POS data parsing and validation
   - _Requirements: 9.1, 9.3, 1.1_
 
-- [ ] 5. Implement basic forecasting engine
+- [x] 5. Implement basic forecasting engine
   - Create demand prediction service using historical sales analysis
   - Build cover forecasting algorithm based on day-of-week and seasonal patterns
   - Implement top-moving items prediction using sales velocity analysis
@@ -46,14 +46,14 @@
   - Write unit tests for forecasting algorithms with known datasets
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 5.1 UI Milestone 2: Core Dashboard
+- [x] 5.1 UI Milestone 2: Core Dashboard
   - Build main dashboard with forecast display and charts
   - Create POS data visualization components
   - Implement basic navigation structure and menu
   - Add real-time data updates and loading states
   - _UI Review Point: Core Dashboard & Data Visualization_
 
-- [ ] 6. Build vendor email parsing system
+- [x] 6. Build vendor email parsing system
   - Implement email integration service to connect with IMAP/POP3 accounts
   - Create NLP-based email parser to extract specials, discounts, and price changes
   - Build vendor offer extraction and categorization logic
